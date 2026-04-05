@@ -1,0 +1,23 @@
+[project]
+name = "mcp-todo-server"
+version = "0.1.0"
+description = "A simple MCP Server for managing todo list via SQLite"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp[cli]",
+    "openai",
+    "python-dotenv",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/todo_server"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
